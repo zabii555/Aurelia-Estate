@@ -3,9 +3,10 @@ import { BedDouble, Bath, Maximize, MapPin, ArrowUpRight } from 'lucide-react'
 import { photos, money, EMAIL } from './data'
 
 export function Img({ name, w = 1000, alt, ...rest }) {
-  const [failed, setFailed] = useState(null)
-  const src = failed === name ? `https://images.unsplash.com/photo-${photos[name]}?auto=format&fit=crop&w=${w}&q=75` : `/images/${name}.jpg`
-  return <img src={src} alt={alt} onError={() => setFailed(name)} {...rest} />
+  const [failed, setFailed] = useState(false)
+  const remote = `https://images.unsplash.com/photo-${photos[name]}?auto=format&fit=crop&w=${w}&q=78`
+  const src = failed ? remote : `${import.meta.env.BASE_URL}images/${name}.jpg`
+  return <img src={src} alt={alt} decoding="async" onError={() => { if (!failed) setFailed(true) }} {...rest} />
 }
 export function Reveal({ children }) {
   const ref = useRef(null)
@@ -20,7 +21,7 @@ export const Specs = ({ p }) => <ul className="specs">
   <li><BedDouble size={17} />{p.beds} beds</li><li><Bath size={17} />{p.baths} baths</li><li><Maximize size={17} />{p.area.toLocaleString()} sq ft</li>
 </ul>
 export const Card = ({ p }) => <Reveal><a className="card" href={`#/property/${p.id}`}>
-  <div className="shot"><Img name={p.gallery[0]} alt={p.title} loading="lazy" /><span>{p.type}</span></div>
+  <div className="shot"><Img name={p.gallery[0]} alt={p.title} loading="eager" /><span>{p.type}</span></div>
   <h3>{p.title}<ArrowUpRight /></h3><p><MapPin size={15} />{p.city}</p><b>{money(p.price)}</b><Specs p={p} />
 </a></Reveal>
 

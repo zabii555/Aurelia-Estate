@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Search, ChevronLeft, ChevronRight, X, ArrowLeft, Check, Quote, Mail } from 'lucide-react'
 import { properties, agents, reviews, money, EMAIL } from './data'
 import { Img, Reveal, Card, Specs, Inquiry } from './ui'
@@ -16,12 +16,13 @@ export function Home({ go }) {
     </select></label>
   return <>
     <section className="hero">
-      <Img name="villa" w={1900} alt="Luxury villa with pool" />
+      <Img className="hero-photo" name="villa" w={1900} alt="Luxury villa with pool" loading="eager" fetchPriority="high" />
       <div className="wrap">
-        <h1>Extraordinary homes, quietly found</h1>
-        <p>Villas, penthouses, apartments and mansions in the world’s most desirable addresses.</p>
-        <button className="btn" onClick={() => go('collection')}>View the collection</button>
+        <div className="hero-copy"><span className="eyebrow">Aurelia Estates · Dubai</span><h1>Good homes.<br/><em>Well found.</em></h1>
+        <p>From a quiet villa in Marbella to a city home in Dubai, we help you find a place that fits the way you live.</p>
+        <button className="btn" onClick={() => go('collection')}>See the homes <span>↗</span></button></div>
         <form className="search" onSubmit={e => { e.preventDefault(); setFilter(draft); go('collection') }}>
+          <div className="search-intro"><span className="eyebrow">Start somewhere</span><strong>What are you<br/>looking for?</strong></div>
           {select('city', 'Location', uniq('city').map(c => [c, c]))}
           {select('type', 'Property type', uniq('type').map(c => [c, c]))}
           {select('max', 'Maximum price', [2000000, 5000000, 10000000, 15000000].map(n => [n, money(n)]))}
@@ -30,36 +31,36 @@ export function Home({ go }) {
       </div>
     </section>
     <section id="featured" className="dark"><div className="wrap">
-      <h2>Featured residence</h2>
+      <p className="eyebrow section-kicker">On our desk this week</p><h2>Room to slow down.</h2>
       <Reveal><a className="feature" href="#/property/crown">
-        <Img name="pool" w={1600} alt="Crown Ridge Mansion" loading="lazy" />
+        <Img name="pool" w={1600} alt="Crown Ridge Mansion" loading="eager" />
         <div><h3>Crown Ridge Mansion</h3><p>{properties[3].text}</p><b>{money(properties[3].price)}</b><span className="btn">Explore the estate</span></div>
       </a></Reveal>
     </div></section>
     <section id="collection"><div className="wrap">
-      <h2>The collection</h2>
+      <p className="eyebrow section-kicker">A small selection, chosen with care</p><h2>Places with a point of view.</h2>
       <p role="status">{list.length} {list.length === 1 ? 'property' : 'properties'} <button className="link" onClick={() => { setDraft(none); setFilter(none) }}>Reset filters</button></p>
       <div className="grid">{list.map(p => <Card key={p.id} p={p} />)}</div>
       {!list.length && <p>No homes match these filters. Reset them or raise the maximum price.</p>}
     </div></section>
     <section id="about" className="ivory"><div className="wrap split">
       <Reveal><Img name="facade" alt="Contemporary residence" loading="lazy" /></Reveal>
-      <Reveal><h2>About our house</h2><p>Aurelia Estates advises buyers and sellers of exceptional property. We keep the portfolio selective and the advice personal.</p>
-        {['Private and off-market introductions', 'Honest valuation and negotiation', 'Support from first viewing to handover'].map(t => <p className="tick" key={t}><Check size={18} />{t}</p>)}</Reveal>
+      <Reveal><p className="eyebrow section-kicker">A little about us</p><h2>Good advice starts with listening.</h2><p>Buying or selling a home is personal. We take the time to understand what matters to you, then bring a short, considered list of options and clear advice at every step.</p>
+        {['Introductions made quietly and thoughtfully', 'Straight answers on value and negotiation', 'One point of contact through to handover'].map(t => <p className="tick" key={t}><Check size={18} />{t}</p>)}</Reveal>
     </div></section>
     <section id="agents"><div className="wrap">
-      <h2>Your advisors</h2>
+      <p className="eyebrow section-kicker">People, not a call centre</p><h2>Meet your point of contact.</h2>
       <div className="grid">{agents.map(([img, name, role]) => <Reveal key={name}><article className="agent">
         <div className="shot"><Img name={img} w={700} alt={name} loading="lazy" /></div><h3>{name}</h3><p>{role}</p>
         <a className="link" href={`mailto:${EMAIL}?subject=${encodeURIComponent('For ' + name)}`}><Mail size={16} />Contact {name.split(' ')[0]}</a>
       </article></Reveal>)}</div>
     </div></section>
     <section className="dark"><div className="wrap">
-      <h2>Client words</h2>
+      <p className="eyebrow section-kicker">Notes from past clients</p><h2>How it felt along the way.</h2>
       <div className="grid">{reviews.map(([q, n, r]) => <Reveal key={n}><figure><Quote /><blockquote>{q}</blockquote><figcaption>{n}, {r}</figcaption></figure></Reveal>)}</div>
     </div></section>
     <section id="contact" className="ivory"><div className="wrap split">
-      <div><h2>Begin a private conversation</h2><p>Ask about a property, request a valuation or arrange a viewing.</p></div>
+      <div><p className="eyebrow section-kicker">No pressure, just a conversation</p><h2>Tell us what you have in mind.</h2><p>Ask us about a home, a neighbourhood or what your property might be worth. We’ll get back to you personally.</p></div>
       <Inquiry subject="General" />
     </div></section>
   </>
@@ -93,3 +94,5 @@ export function Detail({ p }) {
     <button className="arrow close" onClick={() => setOpen(false)} aria-label="Close" autoFocus><X /></button></div>}
   </article>
 }
+
+
